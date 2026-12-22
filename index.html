@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Bank Sampah Hijau Lestari - Bersama warga kelola sampah anorganik dengan cara yang tertib, bersih, dan bermanfaat bagi lingkungan.">
+  <title>Bank Sampah Hijau Lestari | Profil & Kegiatan Lingkungan</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            leaf: {
+              DEFAULT: '#1E5631',
+              dark: '#163F24',
+              fresh: '#3A7D44',
+              soft: '#EDF3EC',
+              mist: '#F8FAF7',
+              line: '#D8E2D6',
+            },
+            ink: {
+              DEFAULT: '#1F2922',
+              muted: '#4E5D52',
+            },
+            earth: '#C88A2E',
+          },
+          boxShadow: {
+            soft: '0 8px 24px rgba(30, 86, 49, 0.06)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Small base refinements (kept minimal; Tailwind handles most styling) */
+    body { font-feature-settings: "ss01" on, "cv01" on; }
+    .tab-active { background-color: #1E5631; color: #fff; border-color: #1E5631; }
+    .tab-inactive { background-color: #fff; color: #4E5D52; border-color: #D8E2D6; }
+    .tab-inactive:hover { border-color: #3A7D44; color: #1E5631; }
+    /* Offset anchor targets for the fixed header */
+    section[id] { scroll-margin-top: 80px; }
+    /* Subtle reveal on scroll */
+    .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    /* Gallery overlay */
+    .gallery-item .gallery-caption { opacity: 0; transform: translateY(6px); transition: all .28s ease; }
+    .gallery-item:hover .gallery-caption,
+    .gallery-item:focus-within .gallery-caption { opacity: 1; transform: translateY(0); }
+    @media (hover: none) {
+      .gallery-item .gallery-caption { opacity: 1; transform: none; }
+    }
+    /* Header on scroll */
+    #site-header.is-scrolled { background-color: #FFFFFF; border-bottom-color: #D8E2D6; }
+    /* Mobile menu */
+    .mobile-menu { max-height: 0; overflow: hidden; transition: max-height .3s ease; }
+    .mobile-menu.open { max-height: 420px; }
+    /* Focus ring for accessibility */
+    :focus-visible { outline: 2px solid #3A7D44; outline-offset: 2px; }
+  </style>
+</head>
+<body class="font-sans text-ink bg-leaf-mist antialiased selection:bg-leaf/10 selection:text-leaf-dark">
+
+  <!-- =========================
+       NAVBAR
+       ========================= -->
+  <header id="site-header" class="fixed top-0 left-0 w-full z-50 bg-leaf-mist/95 backdrop-blur-sm border-b border-transparent transition-all duration-300">
+    <nav class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-[72px]">
+        <!-- Brand: swap name/logo here -->
+        <a href="#beranda" class="flex items-center gap-3 group" aria-label="Beranda Bank Sampah Hijau Lestari">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-leaf text-white flex-shrink-0">
+            <!-- Simple leaf + recycle mark (inline SVG) -->
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 3C7.5 3 4 7 4 11.2c0 3.2 2.1 5.8 5.2 6.6.5.1.8-.2.8-.6v-1.5c-1.4.8-2.7.2-3.3-1.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+              <path d="M12 3c4.5 0 8 4 8 8.2 0 3.7-2.8 6.8-6.8 7.2v-4.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+              <path d="M9 10.5c.8-2 2.2-3.5 4.5-4.5.2 2.5-.6 4.6-2.2 6.1-1 .9-2.2 1.4-3.8 1.4.1-1.1.4-2 .9-2.8" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M7.5 14.5c1.8.2 3.3-.2 4.5-1.2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <div class="leading-tight">
+            <span class="block text-[15px] font-extrabold tracking-tight text-leaf-dark">Hijau Lestari</span>
+            <span class="block text-[11px] font-medium tracking-wide text-ink-muted uppercase">Bank Sampah</span>
+          </div>
+        </a>
+
+        <!-- Desktop nav links -->
+        <div class="hidden lg:flex items-center gap-7">
+          <a href="#beranda" class="nav-link text-sm font-medium text-ink-muted hover:text-leaf transition-colors">Beranda</a>
+          <a href="#tentang" class="nav-link text-sm font-medium text-ink-muted hover:text-leaf transition-colors">Tentang</a>
+          <a href="#program" class="nav-link text-sm font-medium text-ink-muted hover:text-leaf transition-colors">Program</a>
+          <a href="#jenis-sampah" class="nav-link text-sm font-medium text-ink-muted hover:text-leaf transition-colors">Jenis Sampah</a>
+          <a href="#galeri" class="nav-link text-sm font-medium text-ink-muted hover:text-leaf transition-colors">Galeri</a>
+          <a href="#kontak" class="nav-link text-sm font-medium text-ink-muted hover:text-leaf transition-colors">Kontak</a>
+        </div>
+
+        <!-- Desktop CTA + Mobile toggle -->
+        <div class="flex items-center gap-3">
+          <!-- Ganti nomor WA di href bawah (format: 628xxxxxxxxxx) -->
+          <a href="https://wa.me/6281234567890?text=Halo%20Bank%20Sampah%20Hijau%20Lestari%2C%20saya%20ingin%20bertanya%20tentang%20kegiatan%20dan%20jadwal%20setor."
+             target="_blank" rel="noopener noreferrer"
+             class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-leaf text-white text-sm font-semibold hover:bg-leaf-fresh transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z"/></svg>
+            Hubungi via WA
+          </a>
+          <button id="menu-toggle" type="button" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-md border border-leaf-line text-ink hover:text-leaf hover:border-leaf/30 transition-colors" aria-label="Buka menu" aria-expanded="false" aria-controls="mobile-menu">
+            <svg id="icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg>
+            <svg id="icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile menu -->
+      <div id="mobile-menu" class="mobile-menu lg:hidden border-t border-leaf-line/0">
+        <div class="py-4 flex flex-col gap-1">
+          <a href="#beranda" class="mobile-link px-2 py-2.5 text-sm font-medium text-ink-muted hover:text-leaf rounded-md">Beranda</a>
+          <a href="#tentang" class="mobile-link px-2 py-2.5 text-sm font-medium text-ink-muted hover:text-leaf rounded-md">Tentang</a>
+          <a href="#program" class="mobile-link px-2 py-2.5 text-sm font-medium text-ink-muted hover:text-leaf rounded-md">Program</a>
+          <a href="#jenis-sampah" class="mobile-link px-2 py-2.5 text-sm font-medium text-ink-muted hover:text-leaf rounded-md">Jenis Sampah</a>
+          <a href="#galeri" class="mobile-link px-2 py-2.5 text-sm font-medium text-ink-muted hover:text-leaf rounded-md">Galeri</a>
+          <a href="#kontak" class="mobile-link px-2 py-2.5 text-sm font-medium text-ink-muted hover:text-leaf rounded-md">Kontak</a>
+          <a href="https://wa.me/6281234567890?text=Halo%20Bank%20Sampah%20Hijau%20Lestari%2C%20saya%20ingin%20bertanya."
+             target="_blank" rel="noopener noreferrer"
+             class="mt-2 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-leaf text-white text-sm font-semibold">
+            Hubungi via WA
+          </a>
+        </div>
+      </div>
+    </nav>
+  </header>  <!-- =========================
+       HERO
+       ========================= -->
+  <section id="beranda" class="pt-[104px] sm:pt-[120px] pb-10 sm:pb-14 bg-leaf-mist">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Left: copy -->
+        <div class="lg:col-span-6 reveal">
+          <p class="inline-flex items-center gap-2 text-[12px] font-semibold tracking-[0.18em] uppercase text-leaf mb-5">
+            <span class="inline-block w-8 h-px bg-leaf/50"></span>
+            Gerakan Warga untuk Lingkungan
+          </p>
+          <h1 class="text-[34px] leading-[1.12] sm:text-4xl lg:text-[52px] lg:leading-[1.08] font-extrabold tracking-tight text-ink">
+            Bersama kelola sampah untuk lingkungan yang lebih <span class="text-leaf">bersih dan lestari.</span>
+          </h1>
+          <p class="mt-6 text-[16px] sm:text-[17px] leading-relaxed text-ink-muted max-w-xl">
+            Bank Sampah Hijau Lestari adalah ruang warga untuk memilah, mengumpulkan, dan menyalurkan sampah anorganik secara tertib. Dari rumah, kita rawat lingkungan bersama.
+          </p>
+          <div class="mt-8 flex flex-wrap items-center gap-4">
+            <a href="#jenis-sampah" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-leaf text-white text-sm font-semibold hover:bg-leaf-fresh transition-colors">
+              Lihat Jenis Sampah
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            </a>
+            <a href="#tentang" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border border-leaf/30 text-leaf text-sm font-semibold hover:bg-leaf/5 transition-colors">
+              Tentang Kami
+            </a>
+          </div>
+          <div class="mt-8 flex items-start gap-3 text-sm text-ink-muted">
+            <span class="mt-0.5 inline-flex w-5 h-5 items-center justify-center rounded-full bg-leaf/10 text-leaf flex-shrink-0">
+              <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            </span>
+            <p>Terbuka untuk warga. Kegiatan rutin, ramah pemula, dan berpihak pada lingkungan.</p>
+          </div>
+        </div>
+
+        <!-- Right: photo -->
+        <div class="lg:col-span-6 reveal" style="transition-delay: 0.1s;">
+          <div class="relative">
+            <div class="absolute -top-3 -left-3 w-24 h-24 border-t-2 border-l-2 border-leaf/25 rounded-tl-2xl hidden sm:block" aria-hidden="true"></div>
+            <figure class="relative rounded-2xl overflow-hidden border border-leaf-line bg-white shadow-soft">
+              <!-- Ganti foto hero di src bawah dengan foto kegiatan warga -->
+              <img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?q=80&w=1200&auto=format&fit=crop"
+                   alt="Warga memilah sampah anorganik secara bersama di lingkungan rumah"
+                   class="w-full h-[340px] sm:h-[440px] lg:h-[520px] object-cover"
+                   loading="eager" fetchpriority="high" decoding="async">
+              <figcaption class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-[#1F2922]/70 via-[#1F2922]/20 to-transparent p-5 sm:p-6">
+                <p class="text-white text-sm font-medium">Kegiatan pilah &amp; kumpul bersama warga</p>
+                <p class="text-white/80 text-xs mt-1">Lingkungan RW 05, setiap pekan</p>
+              </figcaption>
+            </figure>
+            <div class="absolute -bottom-4 -right-2 sm:-right-4 bg-white border border-leaf-line rounded-xl px-4 py-3 shadow-soft hidden sm:flex items-center gap-3">
+              <span class="w-9 h-9 rounded-full bg-leaf-soft flex items-center justify-center text-leaf">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5a17.92 17.92 0 01-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418"/></svg>
+              </span>
+              <div>
+                <p class="text-[13px] font-semibold text-ink leading-tight">Dari warga, untuk warga</p>
+                <p class="text-[11px] text-ink-muted">Bergerak bersama sejak 2018</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Impact bar (grounded metrics, no monetary values) -->
+      <div class="mt-14 sm:mt-16 pt-8 border-t border-leaf-line">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-6">
+          <div class="flex items-start gap-4 reveal">
+            <div class="w-11 h-11 rounded-lg bg-leaf-soft flex items-center justify-center text-leaf flex-shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v17.25m0 0c-1.472 0-2.882.265-4.185.75M12 20.25c1.472 0 2.882.265 4.185.75M18.75 4.97A48.416 48.416 0 0012 4.5c-2.291 0-4.545.16-6.75.47m13.5 0c1.01.143 2.01.317 3 .52m-3-.52l2.62 10.726c.122.499-.106 1.028-.589 1.202a5.988 5.988 0 01-2.031.352 5.988 5.988 0 01-2.031-.352c-.483-.174-.711-.703-.59-1.202L18.75 4.971zm-16.5.52c.99-.203 1.99-.377 3-.52m0 0l2.62 10.726c.122.499-.106 1.028-.589 1.202a5.989 5.989 0 01-2.031.352 5.989 5.989 0 01-2.031-.352c-.483-.174-.711-.703-.59-1.202L5.25 4.971z"/></svg>
+            </div>
+            <div>
+              <p class="text-2xl font-extrabold tracking-tight text-ink">12+ <span class="text-base font-semibold text-ink-muted">ton</span></p>
+              <p class="text-sm text-ink-muted mt-1">Sampah anorganik terpilah bersama warga</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4 reveal" style="transition-delay: 0.05s;">
+            <div class="w-11 h-11 rounded-lg bg-leaf-soft flex items-center justify-center text-leaf flex-shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z"/></svg>
+            </div>
+            <div>
+              <p class="text-2xl font-extrabold tracking-tight text-ink">150+ <span class="text-base font-semibold text-ink-muted">warga</span></p>
+              <p class="text-sm text-ink-muted mt-1">Warga &amp; relawan aktif terlibat</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4 reveal" style="transition-delay: 0.1s;">
+            <div class="w-11 h-11 rounded-lg bg-leaf-soft flex items-center justify-center text-leaf flex-shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+            </div>
+            <div>
+              <p class="text-2xl font-extrabold tracking-tight text-ink">6 <span class="text-base font-semibold text-ink-muted">RT</span></p>
+              <p class="text-sm text-ink-muted mt-1">Wilayah mitra dalam satu kelurahan</p>
+            </div>
+          </div>
+        </div>
+        <p class="mt-5 text-[11px] text-ink-muted/70 tracking-wide">*Angka ilustrasi — ganti dengan data kegiatan terbaru.</p>
+      </div>
+    </div>
+  </section>
+  <!-- =========================
+       TENTANG KAMI
+       ========================= -->
+  <section id="tentang" class="py-20 sm:py-24 bg-white border-y border-leaf-line">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+        <!-- Left: story -->
+        <div class="lg:col-span-6 reveal">
+          <p class="text-[12px] font-semibold tracking-[0.18em] uppercase text-leaf mb-4">Tentang Kami</p>
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-ink leading-[1.15]">
+            Berawal dari kebiasaan kecil di lingkungan, tumbuh menjadi kebersamaan.
+          </h2>
+          <div class="mt-6 space-y-4 text-[15px] sm:text-base leading-relaxed text-ink-muted">
+            <p>
+              Bank Sampah Hijau Lestari berdiri pada 2018 atas gagasan sekelompok warga yang ingin lingkungannya lebih rapi dan bersih. Kami mulai dari kegiatan sederhana: memilah botol, kardus, dan kaleng di teras rumah, lalu mengumpulkannya bersama setiap pekan.
+            </p>
+            <p>
+              Kini, kegiatan ini melibatkan warga dari beberapa RT, kader lingkungan, serta sekolah sekitar. Peran kami bukan sekadar menampung sampah, melainkan membiasakan pilah sampah dari sumbernya, menjaga kebersihan lingkungan, dan membuka ruang belajar bersama tentang pengelolaan limbah yang bertanggung jawab.
+            </p>
+          </div>
+          <div class="mt-8 flex items-center gap-4 pt-6 border-t border-leaf-line">
+            <span class="inline-flex w-10 h-10 rounded-full bg-leaf-soft text-leaf items-center justify-center flex-shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z"/></svg>
+            </span>
+            <p class="text-sm text-ink-muted leading-snug">
+              Dikelola bersama kader warga dan didukung oleh mitra daur ulang yang bertanggung jawab.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right: Visi & Misi -->
+        <div class="lg:col-span-6 reveal" style="transition-delay: 0.08s;">
+          <div class="rounded-2xl border border-leaf-line bg-leaf-mist p-7 sm:p-9">
+            <div>
+              <p class="text-[12px] font-semibold tracking-[0.18em] uppercase text-leaf mb-3">Visi</p>
+              <p class="text-xl sm:text-[22px] font-bold tracking-tight text-ink leading-snug">
+                Menjadikan pilah sampah sebagai kebiasaan sehari-hari setiap rumah di lingkungan kita.
+              </p>
+            </div>
+            <div class="mt-8 pt-7 border-t border-leaf-line">
+              <p class="text-[12px] font-semibold tracking-[0.18em] uppercase text-leaf mb-4">Misi</p>
+              <ul class="space-y-4">
+                <li class="flex items-start gap-3">
+                  <span class="mt-0.5 inline-flex w-5 h-5 rounded-full bg-leaf text-white items-center justify-center flex-shrink-0">
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  </span>
+                  <span class="text-[15px] text-ink leading-relaxed">Mengajak warga memilah sampah sejak dari rumah secara sederhana dan konsisten.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-0.5 inline-flex w-5 h-5 rounded-full bg-leaf text-white items-center justify-center flex-shrink-0">
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  </span>
+                  <span class="text-[15px] text-ink leading-relaxed">Mengumpulkan sampah terpilah dengan jadwal yang tertib dan tercatat bersama.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-0.5 inline-flex w-5 h-5 rounded-full bg-leaf text-white items-center justify-center flex-shrink-0">
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  </span>
+                  <span class="text-[15px] text-ink leading-relaxed">Menyalurkan material yang layak daur ulang kepada mitra pengolahan terpercaya.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-0.5 inline-flex w-5 h-5 rounded-full bg-leaf text-white items-center justify-center flex-shrink-0">
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  </span>
+                  <span class="text-[15px] text-ink leading-relaxed">Menyebarkan edukasi lingkungan melalui sosialisasi warga, sekolah, dan kerja bakti.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================
+       PROGRAM & KEGIATAN
+       ========================= -->
+  <section id="program" class="py-20 sm:py-24 bg-leaf-soft">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+      <div class="max-w-2xl reveal">
+        <p class="text-[12px] font-semibold tracking-[0.18em] uppercase text-leaf mb-4">Program &amp; Kegiatan</p>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-ink leading-[1.15]">
+          Empat kegiatan rutin yang menyatukan warga.
+        </h2>
+        <p class="mt-4 text-[15px] sm:text-base text-ink-muted leading-relaxed">
+          Setiap program dijalankan dengan langkah yang sederhana agar bisa diikuti siapa saja, dari anak-anak hingga orang tua.
+        </p>
+      </div>
+
+      <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Program 1 -->
+        <article class="bg-white border border-leaf-line rounded-xl p-6 sm:p-7 reveal">
+          <div class="w-11 h-11 rounded-lg border border-leaf-line bg-leaf-mist text-leaf flex items-center justify-center">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z"/></svg>
+          </div>
+          <h3 class="mt-5 text-[17px] font-bold tracking-tight text-ink leading-snug">Pengumpulan Sampah Terpilah</h3>
+          <p class="mt-2.5 text-[14px] leading-relaxed text-ink-muted">
+            Jadwal setor rutin bersama warga setiap Selasa dan Sabtu pagi, tertib dan tercatat.
+          </p>
+        </article>
+
+        <!-- Program 2 -->
+        <article class="bg-white border border-leaf-line rounded-xl p-6 sm:p-7 reveal" style="transition-delay: 0.05s;">
+          <div class="w-11 h-11 rounded-lg border border-leaf-line bg-leaf-mist text-leaf flex items-center justify-center">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg>
+          </div>
+          <h3 class="mt-5 text-[17px] font-bold tracking-tight text-ink leading-snug">Edukasi &amp; Sosialisasi Pilah Sampah</h3>
+          <p class="mt-2.5 text-[14px] leading-relaxed text-ink-muted">
+            Pertemuan warga RT, kunjungan sekolah, dan panduan praktis memilah sampah dari rumah.
+          </p>
+        </article>
+
+        <!-- Program 3 -->
+        <article class="bg-white border border-leaf-line rounded-xl p-6 sm:p-7 reveal" style="transition-delay: 0.1s;">
+          <div class="w-11 h-11 rounded-lg border border-leaf-line bg-leaf-mist text-leaf flex items-center justify-center">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.362 5.214A8.252 8.252 0 0112 21 8.25 8.25 0 016.038 7.048 8.287 8.287 0 009 9.6a8.983 8.983 0 013.361-6.867 8.21 8.21 0 003 2.48z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 18a3.75 3.75 0 00.495-7.467 5.99 5.99 0 00-1.925 3.546 5.974 5.974 0 01-2.133-1A3.75 3.75 0 0012 18z"/></svg>
+          </div>
+          <h3 class="mt-5 text-[17px] font-bold tracking-tight text-ink leading-snug">Kerja Bakti &amp; Lingkungan</h3>
+          <p class="mt-2.5 text-[14px] leading-relaxed text-ink-muted">
+            Aksi bersih jalan, taman, dan saluran bersama satu bulan sekali secara gotong royong.
+          </p>
+        </article>
+
+        <!-- Program 4 -->
+        <article class="bg-white border border-leaf-line rounded-xl p-6 sm:p-7 reveal" style="transition-delay: 0.15s;">
+          <div class="w-11 h-11 rounded-lg border border-leaf-line bg-leaf-mist text-leaf flex items-center justify-center">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99"/></svg>
+          </div>
+          <h3 class="mt-5 text-[17px] font-bold tracking-tight text-ink leading-snug">Daur Ulang &amp; Kreasi</h3>
+          <p class="mt-2.5 text-[14px] leading-relaxed text-ink-muted">
+            Pemanfaatan ulang barang layak pakai menjadi kerajinan, pot tanaman, dan perlengkapan warga.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+  <!-- =========================
+       KATALOG JENIS SAMPAH (filter interaktif, tanpa nilai apa pun)
+       Edit daftar sampah pada array wasteItems di bagian JavaScript bawah.
+       ========================= -->
+  <section id="jenis-sampah" class="py-20 sm:py-24 bg-white border-b border-leaf-line">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 reveal">
+        <div class="max-w-2xl">
+          <p class="text-[12px] font-semibold tracking-[0.18em] uppercase text-leaf mb-4">Katalog Jenis Sampah</p>
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-ink leading-[1.15]">
+            Sampah yang diterima &amp; cara menyiapkannya.
+          </h2>
+          <p class="mt-4 text-[15px] sm:text-base text-ink-muted leading-relaxed">
+            Pastikan sampah bersih, kering, dan tidak tercampur dengan sampah organik sebelum dibawa ke lokasi setor.
+          </p>
+        </div>
+        <p class="text-[13px] text-ink-muted max-w-xs leading-relaxed lg:text-right">
+          Pilih kategori untuk melihat contoh barang dan langkah persiapan di rumah.
+        </p>
+      </div>
+
+      <!-- Filter tabs -->
+      <div id="filter-tabs" class="mt-9 flex flex-wrap gap-2.5" role="tablist" aria-label="Filter kategori sampah">
+        <button type="button" role="tab" aria-selected="true" data-filter="Semua" class="filter-tab tab-active px-4 sm:px-5 py-2.5 rounded-full border text-[13px] sm:text-sm font-semibold transition-colors">Semua</button>
+        <button type="button" role="tab" aria-selected="false" data-filter="Plastik" class="filter-tab tab-inactive px-4 sm:px-5 py-2.5 rounded-full border text-[13px] sm:text-sm font-semibold transition-colors">Plastik</button>
+        <button type="button" role="tab" aria-selected="false" data-filter="Kertas & Kardus" class="filter-tab tab-inactive px-4 sm:px-5 py-2.5 rounded-full border text-[13px] sm:text-sm font-semibold transition-colors">Kertas &amp; Kardus</button>
+        <button type="button" role="tab" aria-selected="false" data-filter="Logam" class="filter-tab tab-inactive px-4 sm:px-5 py-2.5 rounded-full border text-[13px] sm:text-sm font-semibold transition-colors">Logam</button>
+        <button type="button" role="tab" aria-selected="false" data-filter="Lainnya" class="filter-tab tab-inactive px-4 sm:px-5 py-2.5 rounded-full border text-[13px] sm:text-sm font-semibold transition-colors">Lainnya</button>
+      </div>
+
+      <!-- Grid diisi oleh JavaScript dari array wasteItems -->
+      <div id="waste-grid" class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-5" aria-live="polite"></div>
+
+      <div class="mt-8 flex items-start gap-3 rounded-xl border border-[#E8D5B5] bg-[#FCF8F0] px-5 py-4">
+        <span class="mt-0.5 text-earth flex-shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/></svg>
+        </span>
+        <p class="text-[13px] sm:text-sm text-ink-muted leading-relaxed">
+          <strong class="font-semibold text-ink">Catatan bersama:</strong> Sampah organik (sisa makanan, kulit buah, daun) tidak diterima di bank sampah. Sampah organik sebaiknya dikomposkan di rumah atau disalurkan melalui komunitas kompos lingkungan.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================
+       ALUR SETOR SAMPAH (01 – 04)
+       ========================= -->
+  <section id="alur" class="py-20 sm:py-24 bg-leaf-mist">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+      <div class="max-w-2xl reveal">
+        <p class="text-[12px] font-semibold tracking-[0.18em] uppercase text-leaf mb-4">Alur Setor Sampah</p>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-ink leading-[1.15]">
+          Empat langkah sederhana dari rumah hingga daur ulang.
+        </h2>
+      </div>
+
+      <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-0 relative">
+        <!-- Horizontal connector line on desktop -->
+        <div class="hidden lg:block absolute top-[30px] left-[10%] right-[10%] h-px bg-leaf-line" aria-hidden="true"></div>
+
+        <div class="relative reveal">
+          <div class="w-[60px] h-[60px] rounded-full bg-white border border-leaf-line flex items-center justify-center text-leaf font-extrabold text-lg tracking-tight relative z-10">01</div>
+          <h3 class="mt-5 text-[17px] font-bold tracking-tight text-ink">Pilah dari Rumah</h3>
+          <p class="mt-2 text-[14px] leading-relaxed text-ink-muted">Pisahkan sampah organik dan anorganik sejak di dapur atau ruang keluarga.</p>
+        </div>
+
+        <div class="relative reveal" style="transition-delay: 0.06s;">
+          <div class="w-[60px] h-[60px] rounded-full bg-white border border-leaf-line flex items-center justify-center text-leaf font-extrabold text-lg tracking-tight relative z-10">02</div>
+          <h3 class="mt-5 text-[17px] font-bold tracking-tight text-ink">Bersihkan &amp; Keringkan</h3>
+          <p class="mt-2 text-[14px] leading-relaxed text-ink-muted">Bilas botol atau kaleng, lepas tutup yang berbeda bahan, lalu keringkan.</p>
+        </div>
+
+        <div class="relative reveal" style="transition-delay: 0.12s;">
+          <div class="w-[60px] h-[60px] rounded-full bg-white border border-leaf-line flex items-center justify-center text-leaf font-extrabold text-lg tracking-tight relative z-10">03</div>
+          <h3 class="mt-5 text-[17px] font-bold tracking-tight text-ink">Bawa ke Lokasi</h3>
+          <p class="mt-2 text-[14px] leading-relaxed text-ink-muted">Serahkan sesuai jadwal operasional ke petugas di titik pengumpulan.</p>
+        </div>
+
+        <div class="relative reveal" style="transition-delay: 0.18s;">
+          <div class="w-[60px] h-[60px] rounded-full bg-white border border-leaf-line flex items-center justify-center text-leaf font-extrabold text-lg tracking-tight relative z-10">04</div>
+          <h3 class="mt-5 text-[17px] font-bold tracking-tight text-ink">Pencatatan &amp; Daur Ulang</h3>
+          <p class="mt-2 text-[14px] leading-relaxed text-ink-muted">Sampah ditimbang untuk catatan kegiatan, lalu disalurkan untuk didaur ulang.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- =========================
+       GALERI KEGIATAN
+       Ganti src & caption tiap foto di bawah ini dengan dokumentasi asli.
+       ========================= -->
+  <section id="galeri" class="py-20 sm:py-24 bg-white border-y border-leaf-line">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 reveal">
+        <div class="max-w-2xl">
+          <p class="text-[12px] font-semibold tracking-[0.18em] uppercase text-leaf mb-4">Galeri Kegiatan</p>
+          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-ink leading-[1.15]">
+            Potret kebersamaan warga di lapangan.
+          </h2>
+        </div>
+        <p class="text-sm text-ink-muted">Dokumentasi kegiatan pilah, timbang, dan edukasi lingkungan.</p>
+      </div>
+
+      <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+        <!-- Foto 1 -->
+        <figure tabindex="0" class="gallery-item group relative rounded-xl overflow-hidden border border-leaf-line bg-leaf-soft aspect-[4/3] reveal">
+          <img src="https://images.unsplash.com/photo-1611284446314-60a58ac0deb9?q=80&w=900&auto=format&fit=crop"
+               alt="Warga memilah botol plastik dan kardus di meja pengumpulan"
+               class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" loading="lazy" decoding="async">
+          <figcaption class="gallery-caption absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#163F24]/90 to-transparent p-5 pt-12">
+            <p class="text-white font-semibold text-[15px]">Pilah sampah bersama warga</p>
+            <p class="text-white/80 text-xs mt-1">Setor rutin Selasa &amp; Sabtu pagi</p>
+          </figcaption>
+        </figure>
+
+        <!-- Foto 2 -->
+        <figure tabindex="0" class="gallery-item group relative rounded-xl overflow-hidden border border-leaf-line bg-leaf-soft aspect-[4/3] reveal" style="transition-delay: 0.05s;">
+          <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?q=80&w=900&auto=format&fit=crop"
+               alt="Relawan mencatat dan menimbang sampah terpilah bersama petugas"
+               class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" loading="lazy" decoding="async">
+          <figcaption class="gallery-caption absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#163F24]/90 to-transparent p-5 pt-12">
+            <p class="text-white font-semibold text-[15px]">Pencatatan &amp; penimbangan</p>
+            <p class="text-white/80 text-xs mt-1">Pencatatan tonase kegiatan bersama</p>
+          </figcaption>
+        </figure>
+
+        <!-- Foto 3 -->
+        <figure tabindex="0" class="gallery-item group relative rounded-xl overflow-hidden border border-leaf-line bg-leaf-soft aspect-[4/3] reveal" style="transition-delay: 0.1s;">
+          <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=900&auto=format&fit=crop"
+               alt="Kegiatan edukasi lingkungan dan kerja bakti di lingkungan perumahan"
+               class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" loading="lazy" decoding="async">
+          <figcaption class="gallery-caption absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#163F24]/90 to-transparent p-5 pt-12">
+            <p class="text-white font-semibold text-[15px]">Edukasi &amp; aksi bersih lingkungan</p>
+            <p class="text-white/80 text-xs mt-1">Sosialisasi warga dan sekolah sekitar</p>
+          </figcaption>
+        </figure>
+
+        <!-- Foto 4 -->
+        <figure tabindex="0" class="gallery-item group relative rounded-xl overflow-hidden border border-leaf-line bg-leaf-soft aspect-[4/3] reveal">
+          <img src="https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?q=80&w=900&auto=format&fit=crop"
+               alt="Tumpukan kardus dan botol kaca yang sudah dibersihkan dan dipisahkan"
+               class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" loading="lazy" decoding="async">
+          <figcaption class="gallery-caption absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#163F24]/90 to-transparent p-5 pt-12">
+            <p class="text-white font-semibold text-[15px]">Material siap salur</p>
+            <p class="text-white/80 text-xs mt-1">Dipisahkan per jenis sebelum diangkut</p>
+          </figcaption>
+        </figure>
+
+        <!-- Foto 5 -->
+        <figure tabindex="0" class="gallery-item group relative rounded-xl overflow-hidden border border-leaf-line bg-leaf-soft aspect-[4/3] reveal" style="transition-delay: 0.05s;">
+          <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?q=80&w=900&auto=format&fit=crop"
+               alt="Kreasi pot tanaman dari botol plastik bekas di kegiatan daur ulang"
+               class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" loading="lazy" decoding="async">
+          <figcaption class="gallery-caption absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#163F24]/90 to-transparent p-5 pt-12">
+            <p class="text-white font-semibold text-[15px]">Kreasi pemanfaatan ulang</p>
+            <p class="text-white/80 text-xs mt-1">Botol bekas jadi pot tanaman warga</p>
+          </figcaption>
+        </figure>
+
+        <!-- Foto 6 -->
+        <figure tabindex="0" class="gallery-item group relative rounded-xl overflow-hidden border border-leaf-line bg-leaf-soft aspect-[4/3] reveal" style="transition-delay: 0.1s;">
+          <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?q=80&w=900&auto=format&fit=crop"
+               alt="Relawan dan warga berfoto bersama usai kerja bakti lingkungan"
+               class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]" loading="lazy" decoding="async">
+          <figcaption class="gallery-caption absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#163F24]/90 to-transparent p-5 pt-12">
+            <p class="text-white font-semibold text-[15px]">Gotong royong warga</p>
+            <p class="text-white/80 text-xs mt-1">Kerja bakti bulanan RW 05</p>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================
+       KONTAK & JADWAL
+       Ganti alamat, jam, nomor WA, email, dan src iframe peta di bawah.
+       ========================= -->
+  <section id="kontak" class="py-20 sm:py-24 bg-leaf-soft">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
+      <div class="max-w-2xl reveal">
+        <p class="text-[12px] font-semibold tracking-[0.18em] uppercase text-leaf mb-4">Kontak &amp; Jadwal</p>
+        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-ink leading-[1.15]">
+          Mampir ke titik pengumpulan kami.
+        </h2>
+        <p class="mt-4 text-[15px] sm:text-base text-ink-muted leading-relaxed">
+          Ada pertanyaan tentang pilah sampah atau ingin ikut kegiatan? Kabar kami lewat WhatsApp atau datang langsung saat jam operasional.
+        </p>
+      </div>
+
+      <div class="mt-10 grid lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+        <!-- Left: contact details -->
+        <div class="lg:col-span-5 bg-white border border-leaf-line rounded-2xl p-7 sm:p-9 reveal flex flex-col justify-between">
+          <div class="space-y-6">
+            <div class="flex items-start gap-4">
+              <span class="w-10 h-10 rounded-lg bg-leaf-soft text-leaf flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+              </span>
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-ink-muted">Alamat</p>
+                <p class="mt-1 text-[15px] font-medium text-ink leading-relaxed">[Alamat Lengkap]<br>[Nama Jalan, RT/RW, Kelurahan, Kecamatan, Kota]</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <span class="w-10 h-10 rounded-lg bg-leaf-soft text-leaf flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              </span>
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-ink-muted">Jadwal Operasional</p>
+                <p class="mt-1 text-[15px] font-medium text-ink">Selasa &amp; Sabtu, 08.00 – 11.00 WIB</p>
+                <p class="mt-1 text-[13px] text-ink-muted">Kerja bakti: Minggu terakhir tiap bulan, 07.00 WIB</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <span class="w-10 h-10 rounded-lg bg-leaf-soft text-leaf flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+              </span>
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-ink-muted">WhatsApp</p>
+                <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="mt-1 inline-block text-[15px] font-semibold text-leaf hover:text-leaf-dark transition-colors">[08xx-xxxx-xxxx]</a>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <span class="w-10 h-10 rounded-lg bg-leaf-soft text-leaf flex items-center justify-center flex-shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+              </span>
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-wider text-ink-muted">Email</p>
+                <a href="mailto:halo@banksampahhijaulestari.id" class="mt-1 inline-block text-[15px] font-medium text-ink break-all hover:text-leaf transition-colors">halo@banksampahhijaulestari.id</a>
+              </div>
+            </div>
+          </div>
+
+          <a href="https://wa.me/6281234567890?text=Halo%20Bank%20Sampah%20Hijau%20Lestari%2C%20saya%20ingin%20bertanya%20tentang%20kegiatan."
+             target="_blank" rel="noopener noreferrer"
+             class="mt-8 inline-flex items-center justify-center gap-2 w-full px-5 py-3.5 rounded-full bg-leaf text-white text-sm font-semibold hover:bg-leaf-fresh transition-colors">
+            Hubungi via WA
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+          </a>
+        </div>
+
+        <!-- Right: embedded map placeholder -->
+        <div class="lg:col-span-7 rounded-2xl overflow-hidden border border-leaf-line bg-white min-h-[340px] reveal" style="transition-delay: 0.08s;">
+          <!-- Ganti `q=` pada URL Google Maps dengan alamat lokasi sebenarnya -->
+          <iframe title="Peta lokasi Bank Sampah Hijau Lestari"
+                  src="https://maps.google.com/maps?q=Jakarta&t=&z=13&ie=UTF8&iwloc=&output=embed"
+                  class="w-full h-full min-h-[340px] border-0"
+                  loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                  allowfullscreen></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================
+       FOOTER
+       ========================= -->
+  <footer class="bg-leaf-dark text-white">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-14 sm:py-16">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
+        <!-- Brand -->
+        <div class="lg:col-span-5">
+          <a href="#beranda" class="inline-flex items-center gap-3">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/10 text-white">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3C7.5 3 4 7 4 11.2c0 3.2 2.1 5.8 5.2 6.6.5.1.8-.2.8-.6v-1.5c-1.4.8-2.7.2-3.3-1.1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                <path d="M12 3c4.5 0 8 4 8 8.2 0 3.7-2.8 6.8-6.8 7.2v-4.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+                <path d="M9 10.5c.8-2 2.2-3.5 4.5-4.5.2 2.5-.6 4.6-2.2 6.1-1 .9-2.2 1.4-3.8 1.4.1-1.1.4-2 .9-2.8" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M7.5 14.5c1.8.2 3.3-.2 4.5-1.2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="leading-tight">
+              <span class="block text-[15px] font-extrabold tracking-tight">Hijau Lestari</span>
+              <span class="block text-[11px] font-medium tracking-wide text-white/65 uppercase">Bank Sampah</span>
+            </span>
+          </a>
+          <p class="mt-5 text-sm leading-relaxed text-white/70 max-w-sm">
+            Gerakan warga untuk memilah, mengumpulkan, dan menjaga lingkungan tetap bersih melalui kebiasaan kecil yang dilakukan bersama.
+          </p>
+        </div>
+
+        <!-- Quick links -->
+        <div class="lg:col-span-3 lg:col-start-7">
+          <p class="text-xs font-semibold uppercase tracking-[0.16em] text-white/55 mb-4">Tautan Cepat</p>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#beranda" class="text-white/80 hover:text-white transition-colors">Beranda</a></li>
+            <li><a href="#tentang" class="text-white/80 hover:text-white transition-colors">Tentang</a></li>
+            <li><a href="#program" class="text-white/80 hover:text-white transition-colors">Program</a></li>
+            <li><a href="#jenis-sampah" class="text-white/80 hover:text-white transition-colors">Jenis Sampah</a></li>
+            <li><a href="#galeri" class="text-white/80 hover:text-white transition-colors">Galeri</a></li>
+            <li><a href="#kontak" class="text-white/80 hover:text-white transition-colors">Kontak</a></li>
+          </ul>
+        </div>
+
+        <!-- Social & jadwal -->
+        <div class="lg:col-span-4">
+          <p class="text-xs font-semibold uppercase tracking-[0.16em] text-white/55 mb-4">Ikuti Kegiatan</p>
+          <p class="text-sm text-white/75 leading-relaxed">Setor sampah: Selasa &amp; Sabtu, 08.00 – 11.00 WIB</p>
+          <div class="mt-5 flex items-center gap-2.5">
+            <!-- Instagram -->
+            <a href="#" aria-label="Instagram" class="w-9 h-9 rounded-full border border-white/20 flex items-center justify-center text-white/80 hover:bg-white/10 hover:text-white transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <!-- Facebook -->
+            <a href="#" aria-label="Facebook" class="w-9 h-9 rounded-full border border-white/20 flex items-center justify-center text-white/80 hover:bg-white/10 hover:text-white transition-colors">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.5-1.5h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V10H7.3v3h2.7v8h3.5z"/></svg>
+            </a>
+            <!-- WhatsApp -->
+            <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="w-9 h-9 rounded-full border border-white/20 flex items-center justify-center text-white/80 hover:bg-white/10 hover:text-white transition-colors">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-white/55">
+        <p>&copy; <span id="year">2026</span> Bank Sampah Hijau Lestari. Dikelola bersama warga.</p>
+        <p>Lingkungan bersih dimulai dari rumah kita.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Discreet floating WhatsApp button (mobile convenience) -->
+  <a href="https://wa.me/6281234567890?text=Halo%20Bank%20Sampah%20Hijau%20Lestari%2C%20saya%20ingin%20bertanya."
+     target="_blank" rel="noopener noreferrer"
+     aria-label="Hubungi via WhatsApp"
+     class="fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-leaf text-white shadow-soft flex items-center justify-center hover:bg-leaf-fresh transition-colors">
+    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z"/></svg>
+  </a>
+
+  <!-- =========================
+       VANILLA JAVASCRIPT
+       1) Data katalog jenis sampah — mudah diganti
+       2) Filter kategori
+       3) Menu mobile & tampilan navbar saat scroll
+       4) Reveal on scroll
+       ========================= -->
+  <script>
+    // ---------------------------------------------------------
+    // EDIT DI SINI: daftar jenis sampah yang diterima
+    // Field: nama, kategori, contoh, persiapan
+    // Kategori: "Plastik" | "Kertas & Kardus" | "Logam" | "Lainnya"
+    // ---------------------------------------------------------
+    const wasteItems = [
+      {
+        nama: "Botol Plastik Minuman",
+        kategori: "Plastik",
+        contoh: "Botol air mineral, botol minuman bersoda, botol sirup",
+        persiapan: "Kosongkan, bilas bersih, lepas tutup & label bila memungkinkan, lalu keringkan"
+      },
+      {
+        nama: "Galon & Jerigen Plastik",
+        kategori: "Plastik",
+        contoh: "Galon air bekas, jerigen minyak goreng, ember plastik rusak",
+        persiapan: "Bilas bersih, tiriskan sampai kering, dan pisahkan dari sampah lain"
+      },
+      {
+        nama: "Kantong & Kemasan Plastik",
+        kategori: "Plastik",
+        contoh: "Kantong belanja, plastik kemasan roti, bungkus makanan bersih",
+        persiapan: "Pastikan tidak berminyak, bersih, kering, dan dilipat rapi"
+      },
+      {
+        nama: "Kardus Bekas Kemasan",
+        kategori: "Kertas & Kardus",
+        contoh: "Kardus paket, kardus makanan, dus sepatu & elektronik",
+        persiapan: "Lepas isolasi & staples, ratakan dengan dilipat, jangan terkena air"
+      },
+      {
+        nama: "Kertas & Buku Bekas",
+        kategori: "Kertas & Kardus",
+        contoh: "Kertas HVS, koran, majalah, buku tulis yang sudah tidak terpakai",
+        persiapan: "Keringkan, pisahkan dari sampah basah, ikat atau tumpuk rapi"
+      },
+      {
+        nama: "Kaleng & Logam Ringan",
+        kategori: "Logam",
+        contoh: "Kaleng minuman, kaleng susu, kaleng biskuit, tutup logam",
+        persiapan: "Bilas bersih, keringkan, dan pipihkan kaleng agar hemat ruang"
+      },
+      {
+        nama: "Besi & Peralatan Logam",
+        kategori: "Logam",
+        contoh: "Paku, kawat, penggaris besi, peralatan dapur logam rusak",
+        persiapan: "Bersihkan dari kotoran, keringkan, dan bungkus ujung tajam dengan aman"
+      },
+      {
+        nama: "Botol Kaca & Toples",
+        kategori: "Lainnya",
+        contoh: "Botol kecap, toples makanan, botol parfum, gelas kaca pecah",
+        persiapan: "Bilas bersih & keringkan; bungkus kaca pecah dengan kertas tebal beri label"
+      },
+      {
+        nama: "Kain & Pakaian Layak Pilah",
+        kategori: "Lainnya",
+        contoh: "Kain perca, pakaian robek, tas kain bekas, sprei rusak",
+        persiapan: "Cuci bersih, keringkan, lalu lipat atau ikat per berkas"
+      },
+      {
+        nama: "Barang Elektronik Kecil",
+        kategori: "Lainnya",
+        contoh: "Kabel bekas, adaptor rusak, remote, baterai bekas (dipisahkan)",
+        persiapan: "Kumpulkan terpisah tanpa dibongkar; baterai diserahkan ke titik khusus"
+      }
+    ];
+
+    // Render kartu katalog
+    const wasteGrid = document.getElementById("waste-grid");
+    const filterTabs = document.querySelectorAll(".filter-tab");
+
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function renderWaste(filter = "Semua") {
+      const list = filter === "Semua"
+        ? wasteItems
+        : wasteItems.filter((item) => item.kategori === filter);
+
+      wasteGrid.innerHTML = list.map((item) => `
+        <article class="bg-leaf-mist border border-leaf-line rounded-xl p-6 flex flex-col h-full">
+          <span class="self-start text-[11px] font-semibold uppercase tracking-[0.12em] text-leaf bg-leaf-soft border border-leaf-line/80 rounded-full px-3 py-1">
+            ${escapeHtml(item.kategori)}
+          </span>
+          <h3 class="mt-4 text-[17px] font-bold tracking-tight text-ink">${escapeHtml(item.nama)}</h3>
+          <div class="mt-4 pt-4 border-t border-leaf-line space-y-3 text-[13.5px] leading-relaxed">
+            <div>
+              <p class="font-semibold text-ink text-xs uppercase tracking-wider mb-1">Contoh Barang</p>
+              <p class="text-ink-muted">${escapeHtml(item.contoh)}</p>
+            </div>
+            <div>
+              <p class="font-semibold text-ink text-xs uppercase tracking-wider mb-1">Cara Persiapan</p>
+              <p class="text-ink-muted">${escapeHtml(item.persiapan)}</p>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    filterTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const filter = tab.dataset.filter;
+        filterTabs.forEach((t) => {
+          const active = t === tab;
+          t.setAttribute("aria-selected", String(active));
+          t.classList.toggle("tab-active", active);
+          t.classList.toggle("tab-inactive", !active);
+        });
+        renderWaste(filter);
+      });
+    });
+
+    renderWaste("Semua");
+
+    // Mobile menu toggle
+    const menuToggle = document.getElementById("menu-toggle");
+    const mobileMenu = document.getElementById("mobile-menu");
+    const iconOpen = document.getElementById("icon-open");
+    const iconClose = document.getElementById("icon-close");
+
+    function setMenu(open) {
+      mobileMenu.classList.toggle("open", open);
+      iconOpen.classList.toggle("hidden", open);
+      iconClose.classList.toggle("hidden", !open);
+      menuToggle.setAttribute("aria-expanded", String(open));
+      menuToggle.setAttribute("aria-label", open ? "Tutup menu" : "Buka menu");
+    }
+
+    menuToggle.addEventListener("click", () => {
+      setMenu(!mobileMenu.classList.contains("open"));
+    });
+
+    document.querySelectorAll(".mobile-link, #mobile-menu a[href^='https://wa.me']").forEach((link) => {
+      link.addEventListener("click", () => setMenu(false));
+    });
+
+    // Sticky navbar: add border & white surface after scroll
+    const header = document.getElementById("site-header");
+    function onScroll() {
+      header.classList.toggle("is-scrolled", window.scrollY > 12);
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    // Reveal on scroll
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: "0px 0px -30px 0px" });
+      document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+    } else {
+      document.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-visible"));
+    }
+
+    // Current year
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
